@@ -44,10 +44,5 @@ A04 | Olaleye et al. (2023) | Apoio contextual e mapeamento do campo
 
 
 <hr>
-<h1>17. Avaliação da qualidade dos estudos</h1>
-<p>Os estudos selecionados foram avaliados conforme as questões Q1–Q10 definidas no protocolo.</p>
-<p>[<strong>Aqui entra a tabela completa Q1–Q10.</strong>]</p>
-<p>A avaliação deve ser interpretada como instrumento de transparência e comparação entre os estudos. Quando a análise foi realizada apenas com base em metadados ou resumos, isso deve ser indicado como avaliação provisória.</p>
-<!-- notionvc: f2d241b9-fc0a-4895-ab6f-6801b4af759d --><!--EndFragment-->
 </body>
 </html>
