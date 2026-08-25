@@ -13,10 +13,6 @@ Google Acadêmico | 24/08/26 | ("electronic invoice" OR "e-invoice" OR "electron
 
 
 <hr>
-<h1>17. Avaliação da qualidade dos estudos</h1>
-<p>Os estudos selecionados foram avaliados conforme as questões Q1–Q10 definidas no protocolo.</p>
-<p>[<strong>Aqui entra a tabela completa Q1–Q10.</strong>]</p>
-<p>A avaliação deve ser interpretada como instrumento de transparência e comparação entre os estudos. Quando a análise foi realizada apenas com base em metadados ou resumos, isso deve ser indicado como avaliação provisória.</p>
-<!-- notionvc: df8a681f-640d-42e5-a295-2d88c4e9a3ac --><!--EndFragment-->
+<!-- notionvc: fd435931-2809-4b94-9c16-60c7ad9f4da8 --><!--EndFragment-->
 </body>
 </html>
