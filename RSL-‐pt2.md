@@ -16,5 +16,23 @@ Google Acadêmico | 24/08/26 | ("electronic invoice" OR "e-invoice" OR "electron
 <p>Os resultados brutos obtidos nas bases serviram como ponto de partida para a identificação dos estudos potencialmente relevantes. Como os registros completos exportados das bases não foram disponibilizados, a seleção apresentada nas seções seguintes deve ser entendida como <strong>seleção complementar</strong>, e não como uma triagem exaustiva de todos os resultados recuperados.</p>
 <hr>
 <!-- notionvc: 74327317-4d88-4701-9f69-10fe223e898f --><!--EndFragment-->
+<!--StartFragment--><h1>14. Estudos selecionados e evidências relevantes</h1>
+<p>A partir dos resultados identificados e das verificações bibliográficas realizadas, foram selecionados estudos que apresentaram relação direta com as questões de pesquisa.</p>
+<p>O objetivo desta etapa é passar da <strong>execução da busca</strong> para a <strong>análise do conteúdo encontrado</strong>.</p>
+
+ID | Estudo | Tipo/Fonte | Principal contribuição
+-- | -- | -- | --
+E01 | Tiwari et al. (2023) | Journal of Innovation & Knowledge | Fatores de adoção, compatibilidade, complexidade, vantagem relativa e pressões organizacionais
+E02 | Haag, Born, Kreuzer & Bernius (2013) | Springer / EGOV | Resistência organizacional, segurança, integração e gestão da mudança
+E03 | Penttinen & Hyytiäinen (2008) | ECIS Proceedings | Fatores relacionados à adoção de e-invoicing
+E04 | Chen, Wu & Miau (2015) | Transforming Government | Evolução e desafios de uma plataforma nacional de e-invoice
+E05 | Cedillo Orellana et al. (2018) | IEEE Xplore | Plataformas, notificações e sistemas de e-invoicing
+E06 | Jimenez-Arce & Poma-Japón (2025) | Revista Ingenio Global | Aplicação web para gestão de envios e faturamento
+E07 | Tudoroiu, Gheorghe & Diaconu (2026) | Electronics | Integração B2B, APIs REST, MySQL, XML e e-Factura
+E08 | Olaleye et al. (2023) | Heliyon | Panorama bibliométrico do campo de e-invoicing
+E09 | Hesami, Jenkins & Jenkins (2024) | ACM | Revisão sistemática sobre e-invoicing e transformação digital tributária
+
+
+<!-- notionvc: 47363706-f647-4b79-9e83-dd6bf70df893 --><!--EndFragment-->
 </body>
 </html>
