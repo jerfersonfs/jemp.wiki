@@ -32,15 +32,15 @@ E07 | Tudoroiu, Gheorghe & Diaconu (2026) | Electronics | Integração B2B, APIs
 E08 | Olaleye et al. (2023) | Heliyon | Panorama bibliométrico do campo de e-invoicing
 E09 | Hesami, Jenkins & Jenkins (2024) | ACM | Revisão sistemática sobre e-invoicing e transformação digital tributária
 
+<!--StartFragment--><h1>15. Estudos de apoio à síntese</h1>
+<p>Além dos estudos utilizados como evidência central, foram identificadas publicações de apoio utilizadas para contextualização e aprofundamento de questões específicas. Esses estudos não devem ser contabilizados como evidência primária da síntese.</p>
 
-<!-- notionvc: 47363706-f647-4b79-9e83-dd6bf70df893 --><!--EndFragment-->
-<!--StartFragment--><h1>16. Estudos excluídos da síntese central</h1>
-<p>Alguns estudos relacionados ao contexto fiscal foram identificados, mas não foram incorporados à síntese central por não apresentarem relação suficientemente direta com sistemas ou processos de faturamento eletrônico.</p>
-
-Estudo | Decisão | Motivo
+ID | Estudo | Papel na revisão
 -- | -- | --
-Interian et al. (2024), Red flag algorithms for Brazilian electronic invoices | Excluir | Investiga detecção de anomalias em dados de NF-e, e não uma plataforma ou processo de e-invoicing
-Denny et al. (2021), proposta de DLT para NF-e | Excluir | Discute uma alternativa conceitual de blockchain e política tributária sem avaliar um sistema de faturamento eletrônico implementado
+A01 | Cuylen, Kosch & Breitner (2015) | Apoio para riscos, segurança, processos e gestão da mudança
+A02 | Cuylen, Kosch & Breitner (2016) | Apoio para maturidade, processos, organização e tecnologia
+A03 | Cedillo et al. (2018) | Apoio para plataformas, notificações e interoperabilidade
+A04 | Olaleye et al. (2023) | Apoio contextual e mapeamento do campo
 
 
 <hr>
@@ -48,6 +48,6 @@ Denny et al. (2021), proposta de DLT para NF-e | Excluir | Discute uma alternati
 <p>Os estudos selecionados foram avaliados conforme as questões Q1–Q10 definidas no protocolo.</p>
 <p>[<strong>Aqui entra a tabela completa Q1–Q10.</strong>]</p>
 <p>A avaliação deve ser interpretada como instrumento de transparência e comparação entre os estudos. Quando a análise foi realizada apenas com base em metadados ou resumos, isso deve ser indicado como avaliação provisória.</p>
-<!-- notionvc: 23633fd0-4be5-40d6-b475-8e621d72a002 --><!--EndFragment-->
+<!-- notionvc: f2d241b9-fc0a-4895-ab6f-6801b4af759d --><!--EndFragment-->
 </body>
 </html>
