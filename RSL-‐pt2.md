@@ -54,5 +54,43 @@ XML | Tudoroiu et al. (2026) | Representação/intercâmbio de dados | Ainda nã
 
 <p>A presença dessas tecnologias na literatura não significa que elas devam obrigatoriamente ser adotadas no projeto. A escolha tecnológica deverá considerar o escopo definido, as competências da equipe e as necessidades da aplicação.</p>
 <!-- notionvc: 9363fc13-bd98-4d44-81c4-fc7fb9543188 --><!--EndFragment-->
+<hr>
+<h1>20. Possíveis categorias de requisitos derivadas da literatura</h1>
+<p>Os itens abaixo <strong>não são requisitos finais definidos pelo projeto</strong>. São categorias derivadas da síntese da literatura que podem orientar a definição posterior dos requisitos.</p>
+<ul>
+<li>Cadastro e identificação de clientes/empresas.</li>
+<li>Cadastro e organização de informações relacionadas aos documentos fiscais.</li>
+<li>Emissão ou registro de documentos, conforme o escopo definido pelo projeto.</li>
+<li>Consulta e recuperação de documentos.</li>
+<li>Armazenamento estruturado dos dados.</li>
+<li>Controle de status do documento.</li>
+<li>Relatórios e filtros.</li>
+<li>Integração por API, caso seja necessária e viável.</li>
+<li>Controle de acesso e autenticação.</li>
+<li>Integridade e segurança das informações.</li>
+<li>Possibilidade de exportação ou geração de documentos, conforme o escopo.</li>
+</ul>
+<hr>
+<h1>21. Contexto brasileiro</h1>
+<p>O Portal da NF-e informa que o projeto nacional busca substituir a emissão em papel por documento fiscal eletrônico com validade jurídica garantida por assinatura digital e permitir acompanhamento das operações pelo Fisco.</p>
+<p>No caso da NFS-e padrão nacional, o Governo Federal informa que o serviço permite emissão por meio de emissor web ou aplicativo e também oferece integração via API para ERPs.</p>
+<p>Como o cenário fiscal brasileiro sofre atualizações, a aplicação acadêmica deve deixar claro se é uma simulação/gerenciamento para fins educacionais ou se pretende integração real com ambientes oficiais.</p>
+<p>Uma integração fiscal real exige requisitos técnicos e regulatórios que vão além de um CRUD acadêmico.</p>
+<hr>
+<h1>22. Implicações para o sistema do projeto</h1>
+<p>A partir da síntese realizada, podem ser formuladas algumas <strong>implicações de engenharia</strong> para o projeto.</p>
+<p>É importante destacar que estas implicações são <strong>inferências derivadas da literatura</strong>, e não resultados medidos diretamente pelo corpus analisado.</p>
+
+Evidência sintetizada | Requisito ou decisão candidata
+-- | --
+Necessidade de captura, consulta, armazenamento e relatório | O sistema deve registrar documentos, permitir consulta com filtros e manter histórico
+Integração e compatibilidade são recorrentes | O sistema deve expor interfaces de integração documentadas e validar dados de entrada
+Segurança, autenticidade e integridade são preocupações centrais | O sistema deve considerar autenticação, autorização, trilha de auditoria e validações de integridade
+PMEs enfrentam custo, desconhecimento e mudança | A interface e os fluxos devem ser simples, com documentação e mensagens de erro claras
+Pressão regulatória influencia adoção | Regras fiscais devem ser isoladas e versionáveis, evitando dependência espalhada pelo sistema
+
+
+<hr>
+<!-- notionvc: e1161b91-a96b-4f79-85cd-0bfb8aaf2761 --><!--EndFragment-->
 </body>
 </html>
