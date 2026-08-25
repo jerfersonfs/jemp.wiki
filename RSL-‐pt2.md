@@ -92,5 +92,47 @@ Pressão regulatória influencia adoção | Regras fiscais devem ser isoladas e 
 
 <hr>
 <!-- notionvc: e1161b91-a96b-4f79-85cd-0bfb8aaf2761 --><!--EndFragment-->
-</body>
-</html>
+# 23. Limitações da revisão
+
+Esta revisão apresenta algumas limitações que devem ser consideradas na interpretação dos resultados:
+
+1. A quantidade de resultados da Scopus não foi quantificada de forma confiável durante a execução.
+2. Os números registrados para ACM, IEEE, SpringerLink e Google Acadêmico representam resultados brutos das buscas, e não estudos finais incluídos.
+3. Os registros completos exportados das bases não foram disponibilizados para uma deduplicação e triagem exaustivas.
+4. Portanto, a seleção complementar apresentada não permite alegar cobertura exaustiva de todos os resultados das bases.
+5. As avaliações de qualidade baseadas apenas em metadados ou resumos devem ser confirmadas quando os textos completos estiverem disponíveis.
+6. Não deve ser elaborado um fluxograma PRISMA com números de exclusão que não tenham sido efetivamente registrados.
+
+Essas limitações não invalidam a síntese inicial, mas delimitam o alcance das conclusões.
+
+---
+
+# 24. Conclusão
+
+A revisão realizada demonstra que os sistemas de notas fiscais eletrônicas estão inseridos em um contexto mais amplo de transformação digital, integração de informações e modernização dos processos fiscais.
+
+A literatura analisada aborda não apenas a emissão de documentos, mas também aspectos relacionados à adoção, integração, segurança, armazenamento, automação, interoperabilidade, conformidade e gestão da informação.
+
+Os estudos analisados também mostram que não existe uma única tecnologia obrigatória para o desenvolvimento desses sistemas. Diferentes combinações de linguagens, frameworks, bancos de dados, APIs e formatos de dados são utilizadas conforme o contexto de cada solução.
+
+Para o projeto acadêmico, a principal contribuição da RSL é fornecer uma base para transformar o tema geral de "sistema de notas fiscais" em decisões concretas de projeto. A partir dos achados, o grupo poderá definir o escopo, os requisitos, os dados necessários, as funcionalidades e a arquitetura da aplicação de forma fundamentada, evitando que essas decisões sejam tomadas apenas por preferência pessoal.
+
+---
+
+# 25. Referências
+
+[**Manter as referências já existentes, consolidando as duplicadas.**]
+
+1. OLALEYE, S. A.; SANUSI, I. T.; DADA, O. A.; AGBO, F. J. *A bibliometric review of global visibility, impact and adoption of electronic invoicing: The past and the future*. Heliyon, v. 9, n. 3, e13726, 2023. DOI: 10.1016/j.heliyon.2023.e13726.
+2. TIWARI, A. K.; MARAK, Z. R.; PAUL, J.; DESHPANDE, A. P. *Determinants of electronic invoicing technology adoption: Toward managing business information system transformation*. Journal of Innovation & Knowledge, v. 8, n. 3, 100366, 2023. DOI: 10.1016/j.jik.2023.100366.
+3. HESAMI, S.; JENKINS, H.; JENKINS, G. P. *Digital Transformation of Tax Administration and Compliance: A Systematic Literature Review on E-Invoicing and Prefilled Returns*. Digital Government: Research and Practice, v. 5, n. 3, Article 18, 2024. DOI: 10.1145/3643687.
+4. CEDILLO ORELLANA, I. P.; GARCÍA CLAVIJO, E. A.; CÁRDENAS DELGADO, J. D.; BERMEO ARPI, A. E. *A systematic literature review of electronic invoicing, platforms and notification systems*. IEEE Xplore, 2018.
+5. JIMENEZ-ARCE, J.; POMA-JAPÓN, D. *Desarrollo de un sistema web para la gestión de envíos y facturación*. Revista Ingenio Global, v. 4, n. 2, p. 129-146, 2025. DOI: 10.62943/rig.v4n2.2025.346.
+6. TUDOROIU, A.; GHEORGHE, A.-C.; DIACONU, E. *Automated Multi-Platform EDI Integration for B2B Retail: A Romanian Case Study on System Architecture, Implementation, and e-Factura Convergence*. Electronics, v. 15, n. 7, 1475, 2026. DOI: 10.3390/electronics15071475.
+7. HAAG, S.; BORN, F.; KREUZER, S.; BERNIUS, S. *Organizational Resistance to E-Invoicing - Results from an Empirical Investigation among SMEs*. EGOV 2013 / Springer LNCS.
+8. PENTTINEN, E.; HYYTIÄINEN, H. *The Adoption of Electronic Invoicing in Finnish Private and Public Organizations*. ECIS 2008.
+9. CHEN, S.-C.; WU, C.-C.; MIAU, S. *Constructing an integrated e-invoice system: the Taiwan experience*. Transforming Government: People, Process and Policy, 2015. DOI: 10.1108/TG-09-2014-0043.
+10. CUYLEN, A.; KOSCH, L.; BREITNER, M. H. *Why Are Electronic Invoice Processes Risky?* 2015.
+11. CUYLEN, A.; KOSCH, L.; BREITNER, M. H. *Development of a maturity model for electronic invoice processes*. 2016. DOI: 10.1007/s12525-015-0206-x.
+12. BRASIL. Receita Federal do Brasil. Portal da Nota Fiscal de Serviço eletrônica.
+13. BRASIL. Portal da Nota Fiscal Eletrônica. Sobre a NF-e: objetivos do projeto e benefícios esperados.
