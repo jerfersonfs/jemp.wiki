@@ -1,53 +1,191 @@
-<html>
-<body>
-<!--StartFragment--><h1>13. Execução das buscas</h1>
-<p>Após a definição do protocolo, foram realizadas buscas nas bases indicadas pela disciplina. Os resultados registrados representam <strong>resultados brutos recuperados pelas ferramentas de busca</strong>, não correspondendo necessariamente ao número de estudos que serão incluídos na síntese final.</p>
+## Sistemas Web para Notas Fiscais Eletrônicas
 
-Base | Data | String/versão | Filtros | Resultados | Incluídos | Observações
--- | -- | -- | -- | -- | -- | --
-ACM Digital Library | 24/08/26 | ("electronic invoice" OR "e-invoice" OR "electronic invoicing" OR "electronic billing") AND (system OR "information system" OR software OR platform OR "web application" OR "web system") | 2020–2026; artigos e conferências; texto completo disponível; idioma inglês | 116 | 8 | Resultados analisados por título e resumo; estudos relevantes selecionados para leitura completa.
-Scopus | 24/08/26 | "electronic invoice" AND "web application" | 2020–2026; artigos e conference papers; áreas de Computação e Sistemas de Informação; inglês | 6 | — | Busca não quantificada devido à indisponibilidade da interface pública durante a execução; estudos relevantes foram posteriormente verificados por registros bibliográficos/indexação Scopus.
-IEEE Xplore | 24/08/26 | ("electronic invoice" OR "e-invoice" OR "electronic invoicing" OR "electronic billing") AND (system OR "information system" OR software OR platform OR "web application" OR "web system") | 2020–2026; Journals & Magazines e Conferences; inglês | 69 | 7 | Estudos relacionados a sistemas, integração e tecnologias de e-invoicing selecionados.
-SpringerLink | 24/08/26 | "electronic invoice" AND "web application" | 2020–2026; artigos e capítulos de conferência; inglês | 8 | 3 | Estudos potencialmente relevantes identificados e avaliados.
-Google Acadêmico | 24/08/26 | ("electronic invoice" OR "e-invoice" OR "electronic invoicing" OR "electronic billing") AND (system OR "information system" OR software OR platform OR "web application") | 2020–2026; artigos acadêmicos; português, inglês e espanhol | 3180 | 10 | Busca ampla; resultados mais diretamente relacionados ao desenvolvimento de sistemas foram priorizados.
+### 1. Contextualização
 
+O projeto acadêmico tem como objetivo o desenvolvimento de uma aplicação web relacionada a um sistema de notas fiscais. A Revisão Sistemática de Literatura (RSL) será utilizada para levantar evidências sobre o tema, identificar características presentes em sistemas de faturamento eletrônico e observar tecnologias, processos, benefícios e desafios descritos na literatura.
 
-<hr>
-<h1>23. Limitações da revisão</h1>
-<p>Esta revisão apresenta algumas limitações que devem ser consideradas na interpretação dos resultados:</p>
-<ol>
-<li>A quantidade de resultados da Scopus não foi quantificada de forma confiável durante a execução.</li>
-<li>Os números registrados para ACM, IEEE, SpringerLink e Google Acadêmico representam resultados brutos das buscas, e não estudos finais incluídos.</li>
-<li>Os registros completos exportados das bases não foram disponibilizados para uma deduplicação e triagem exaustivas.</li>
-<li>Portanto, a seleção complementar apresentada não permite alegar cobertura exaustiva de todos os resultados das bases.</li>
-<li>As avaliações de qualidade baseadas apenas em metadados ou resumos devem ser confirmadas quando os textos completos estiverem disponíveis.</li>
-<li>Não deve ser elaborado um fluxograma PRISMA com números de exclusão que não tenham sido efetivamente registrados.</li>
-</ol>
-<p>Essas limitações não invalidam a síntese inicial, mas delimitam o alcance das conclusões.</p>
-<hr>
-<h1>24. Conclusão</h1>
-<p>A revisão realizada demonstra que os sistemas de notas fiscais eletrônicas estão inseridos em um contexto mais amplo de transformação digital, integração de informações e modernização dos processos fiscais.</p>
-<p>A literatura analisada aborda não apenas a emissão de documentos, mas também aspectos relacionados à adoção, integração, segurança, armazenamento, automação, interoperabilidade, conformidade e gestão da informação.</p>
-<p>Os estudos analisados também mostram que não existe uma única tecnologia obrigatória para o desenvolvimento desses sistemas. Diferentes combinações de linguagens, frameworks, bancos de dados, APIs e formatos de dados são utilizadas conforme o contexto de cada solução.</p>
-<p>Para o projeto acadêmico, a principal contribuição da RSL é fornecer uma base para transformar o tema geral de &quot;sistema de notas fiscais&quot; em decisões concretas de projeto. A partir dos achados, o grupo poderá definir o escopo, os requisitos, os dados necessários, as funcionalidades e a arquitetura da aplicação de forma fundamentada, evitando que essas decisões sejam tomadas apenas por preferência pessoal.</p>
-<hr>
-<h1>25. Referências</h1>
-<p>[<strong>Manter as referências já existentes, consolidando as duplicadas.</strong>]</p>
-<ol>
-<li>OLALEYE, S. A.; SANUSI, I. T.; DADA, O. A.; AGBO, F. J. <em>A bibliometric review of global visibility, impact and adoption of electronic invoicing: The past and the future</em>. Heliyon, v. 9, n. 3, e13726, 2023. DOI: 10.1016/j.heliyon.2023.e13726.</li>
-<li>TIWARI, A. K.; MARAK, Z. R.; PAUL, J.; DESHPANDE, A. P. <em>Determinants of electronic invoicing technology adoption: Toward managing business information system transformation</em>. Journal of Innovation &amp; Knowledge, v. 8, n. 3, 100366, 2023. DOI: 10.1016/j.jik.2023.100366.</li>
-<li>HESAMI, S.; JENKINS, H.; JENKINS, G. P. <em>Digital Transformation of Tax Administration and Compliance: A Systematic Literature Review on E-Invoicing and Prefilled Returns</em>. Digital Government: Research and Practice, v. 5, n. 3, Article 18, 2024. DOI: 10.1145/3643687.</li>
-<li>CEDILLO ORELLANA, I. P.; GARCÍA CLAVIJO, E. A.; CÁRDENAS DELGADO, J. D.; BERMEO ARPI, A. E. <em>A systematic literature review of electronic invoicing, platforms and notification systems</em>. IEEE Xplore, 2018.</li>
-<li>JIMENEZ-ARCE, J.; POMA-JAPÓN, D. <em>Desarrollo de un sistema web para la gestión de envíos y facturación</em>. Revista Ingenio Global, v. 4, n. 2, p. 129-146, 2025. DOI: 10.62943/rig.v4n2.2025.346.</li>
-<li>TUDOROIU, A.; GHEORGHE, A.-C.; DIACONU, E. <em>Automated Multi-Platform EDI Integration for B2B Retail: A Romanian Case Study on System Architecture, Implementation, and e-Factura Convergence</em>. Electronics, v. 15, n. 7, 1475, 2026. DOI: 10.3390/electronics15071475.</li>
-<li>HAAG, S.; BORN, F.; KREUZER, S.; BERNIUS, S. <em>Organizational Resistance to E-Invoicing - Results from an Empirical Investigation among SMEs</em>. EGOV 2013 / Springer LNCS.</li>
-<li>PENTTINEN, E.; HYYTIÄINEN, H. <em>The Adoption of Electronic Invoicing in Finnish Private and Public Organizations</em>. ECIS 2008.</li>
-<li>CHEN, S.-C.; WU, C.-C.; MIAU, S. <em>Constructing an integrated e-invoice system: the Taiwan experience</em>. Transforming Government: People, Process and Policy, 2015. DOI: 10.1108/TG-09-2014-0043.</li>
-<li>CUYLEN, A.; KOSCH, L.; BREITNER, M. H. <em>Why Are Electronic Invoice Processes Risky?</em> 2015.</li>
-<li>CUYLEN, A.; KOSCH, L.; BREITNER, M. H. <em>Development of a maturity model for electronic invoice processes</em>. 2016. DOI: 10.1007/s12525-015-0206-x.</li>
-<li>BRASIL. Receita Federal do Brasil. Portal da Nota Fiscal de Serviço eletrônica.</li>
-<li>BRASIL. Portal da Nota Fiscal Eletrônica. Sobre a NF-e: objetivos do projeto e benefícios esperados.</li>
-</ol>
-<!-- notionvc: 7a1cb4ed-f918-417a-85db-8a644058b35d --><!--EndFragment-->
-</body>
-</html>
+É importante diferenciar a nota fiscal eletrônica dos sistemas desenvolvidos para administrá-la. A NF-e é um documento fiscal digital cuja validade jurídica está associada aos mecanismos previstos no modelo fiscal brasileiro. Já uma aplicação acadêmica pode ter diferentes escopos, como cadastro, consulta, organização e gerenciamento de informações fiscais. A definição do escopo final do projeto deve ser feita pelo grupo e pelas exigências da disciplina.
+
+No Brasil, a documentação oficial diferencia NF-e e NFS-e. O Portal da NF-e informa que o projeto nacional da NF-e busca substituir a sistemática em papel por um documento fiscal eletrônico com validade jurídica e permitir o acompanhamento das operações pelo Fisco. O Portal da NFS-e, por sua vez, descreve a NFS-e como documento digital gerado e armazenado eletronicamente para documentar prestações de serviços. Essas definições são importantes para evitar tratar diferentes documentos fiscais como se fossem exatamente a mesma coisa.
+
+---
+
+### 2. Justificativa da revisão
+
+A digitalização do faturamento é um tema consolidado o suficiente para possuir estudos sobre adoção, benefícios, plataformas, segurança, integração e tecnologias de informação, mas ainda apresenta questões abertas.
+
+Uma revisão bibliométrica publicada na *Heliyon* analisou 191 trabalhos sobre e-invoicing publicados de 1997 a julho de 2021 e identificou, entre os temas recentes, automação, armazenamento digital, mineração de dados, blockchain e aprendizado de máquina.
+
+Uma revisão sistemática publicada pela ACM em 2024 avaliou a literatura sobre transformação digital da administração tributária por meio de e-invoicing e e-filing. O estudo seguiu as diretrizes PRISMA e começou com 438 registros, aplicando critérios de seleção até chegar ao conjunto analisado.
+
+Esses trabalhos servem tanto como referências sobre o tema quanto como orientação para a estruturação metodológica da própria revisão.
+
+---
+
+### 3. Pergunta de pesquisa
+
+**Pergunta principal:**
+
+**QP:** Quais características, benefícios, desafios, fatores de adoção e tecnologias são descritos na literatura para sistemas de notas fiscais ou faturamento eletrônico, especialmente em aplicações informatizadas e web?
+
+**Perguntas secundárias:**
+
+- **QS1.** Quais funcionalidades são relatadas nos sistemas de faturamento eletrônico?
+- **QS2.** Quais benefícios são associados à digitalização do processo de emissão e gestão de documentos fiscais?
+- **QS3.** Quais desafios técnicos, organizacionais e regulatórios aparecem na literatura?
+- **QS4.** Quais tecnologias de desenvolvimento, bancos de dados, APIs ou arquiteturas aparecem em sistemas web relacionados ao faturamento eletrônico?
+- **QS5.** Quais fatores influenciam a adoção de sistemas de e-invoicing?
+- **QS6.** Quais aspectos de segurança, integração e armazenamento de dados são mencionados?
+
+---
+
+### 4. Objetivos
+
+#### 4.1 Objetivo geral
+
+Investigar, por meio de uma revisão sistemática de literatura, as principais características, benefícios, desafios, fatores de adoção e tecnologias relacionados a sistemas informatizados de notas fiscais eletrônicas, fornecendo uma base científica para a definição do escopo e dos requisitos de uma aplicação web acadêmica.
+
+#### 4.2 Objetivos específicos
+
+- Identificar os principais termos utilizados na literatura para representar faturamento e notas fiscais eletrônicas.
+- Levantar estudos científicos relacionados a e-invoicing, sistemas de informação e aplicações web.
+- Identificar funcionalidades e processos recorrentes.
+- Identificar tecnologias e arquiteturas descritas nos estudos.
+- Analisar benefícios e desafios relatados.
+- Avaliar a qualidade dos estudos selecionados.
+- Organizar os resultados de maneira que possam apoiar decisões do projeto.
+
+---
+
+### 5. Termos e sinônimos
+
+[**Manter a tabela original da página 3.**]
+
+Os termos abaixo foram organizados a partir da terminologia encontrada nas publicações e nos portais oficiais. Eles não representam uma lista fechada; as strings podem ser refinadas após testes nas bases.
+
+---
+
+### 6. Strings de busca
+
+**String ampla:**
+
+> ("electronic invoice" OR "e-invoice" OR "electronic invoicing" OR "electronic billing") AND (system OR "information system" OR software OR platform OR "web application" OR "web system")
+> 
+
+**String orientada a tecnologia:**
+
+> ("electronic invoice" OR "e-invoice" OR "electronic invoicing") AND ("web application" OR "web system" OR software OR platform) AND (technology OR architecture OR API OR integration OR database OR security)
+> 
+
+**String orientada ao contexto brasileiro:**
+
+> ("electronic invoice" OR "e-invoice" OR "NF-e" OR "NFS-e") AND (Brazil OR Brazilian) AND (system OR software OR platform OR technology)
+> 
+
+Cada base possui recursos e regras próprias para busca. Portanto, a string deve ser adaptada ao mecanismo de cada base sem alterar o significado dos conceitos. A execução final das buscas deve ser registrada pelo grupo.
+
+---
+
+### 7. Bases de dados
+
+Foram utilizadas as seguintes fontes, conforme indicado pela atividade da disciplina:
+
+- ACM Digital Library
+- Scopus
+- IEEE Xplore
+- SpringerLink
+- Google Acadêmico
+
+Para a versão final da RSL, devem ser registradas a data da busca, a string utilizada, os filtros aplicados e o número de resultados recuperados em cada base.
+
+---
+
+### 8. Protocolo de seleção
+
+A seleção dos estudos foi estruturada nas seguintes etapas:
+
+1. Executar as strings nas bases indicadas.
+2. Exportar ou registrar os resultados encontrados.
+3. Remover registros duplicados.
+4. Fazer uma triagem inicial por título e resumo.
+5. Aplicar os critérios de inclusão e exclusão.
+6. Ler integralmente os estudos potencialmente relevantes.
+7. Aplicar as questões de qualidade.
+8. Extrair os dados dos estudos incluídos.
+9. Sintetizar os resultados.
+
+---
+
+### 9. Critérios de inclusão
+
+Foram considerados elegíveis:
+
+- Estudos que tratem diretamente de e-invoicing, electronic invoicing, electronic billing, NF-e ou NFS-e.
+- Estudos que abordem sistemas de informação, plataformas, aplicações ou tecnologias relacionadas ao tema.
+- Artigos científicos, trabalhos de conferência revisados por pares ou revisões acadêmicas identificáveis.
+- Publicações em português, inglês ou espanhol, desde que o conteúdo seja relevante para a pergunta de pesquisa.
+- Estudos que apresentem metodologia, descrição técnica, análise de adoção, resultados ou discussão suficientemente clara.
+- Estudos que forneçam informações úteis para requisitos, arquitetura, tecnologia, integração, segurança, gestão ou uso de sistemas de faturamento eletrônico.
+
+---
+
+### 10. Critérios de exclusão
+
+Foram excluídos:
+
+- Trabalhos sem relação com notas fiscais ou faturamento eletrônico.
+- Registros duplicados entre bases.
+- Materiais sem autoria ou identificação bibliográfica suficiente.
+- Textos que sejam apenas publicidade comercial, páginas de produtos ou conteúdo promocional.
+- Trabalhos cujo texto disponível não permita avaliar a relação com a pergunta de pesquisa.
+- Estudos que tratem exclusivamente de tributação ou legislação sem conexão com sistemas, tecnologia, adoção ou gestão da informação.
+
+---
+
+### 11. Questões de qualidade
+
+Cada estudo selecionado deve ser avaliado segundo as seguintes questões:
+
+| Código | Questão |
+| --- | --- |
+| Q1 | O objetivo do estudo está claramente definido? |
+| Q2 | A metodologia está descrita de forma suficiente para compreender como o estudo foi realizado? |
+| Q3 | O contexto do sistema, organização ou população analisada está apresentado? |
+| Q4 | O estudo apresenta resultados ou evidências, e não apenas opiniões? |
+| Q5 | Os resultados respondem ao objetivo proposto? |
+| Q6 | O estudo descreve características ou funcionalidades do sistema analisado? |
+| Q7 | O estudo apresenta informações sobre tecnologias, arquitetura, integração ou banco de dados quando isso faz parte do seu objetivo? |
+| Q8 | Os aspectos de segurança, autenticidade, confiabilidade ou proteção dos dados são considerados quando pertinentes? |
+| Q9 | As limitações do estudo são apresentadas ou podem ser identificadas claramente? |
+| Q10 | O estudo possui relevância direta para a definição de requisitos ou compreensão de sistemas de notas fiscais eletrônicas? |
+
+**Pontuação:**
+
+- Sim = 1
+- Parcialmente = 0,5
+- Não = 0
+
+A mesma regra deve ser aplicada a todos os estudos.
+
+---
+
+### 12. Formulário de extração de dados
+
+[**Manter a tabela original de campos de extração.**]
+
+Os principais campos considerados são:
+
+- Identificação;
+- Tipo de publicação;
+- Objetivo;
+- Contexto;
+- Sistema/solução;
+- Funcionalidades;
+- Tecnologias;
+- Integração;
+- Segurança;
+- Resultados;
+- Limitações;
+- Qualidade.
+
+---
