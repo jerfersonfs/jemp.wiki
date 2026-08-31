@@ -16,8 +16,20 @@ Validação necessária | Decisão que ainda depende do cliente, da disciplina o
 
 
 <hr>
-<h3>3. Hipótese de integração a validar</h3>
-<p>Também <strong>não mexeria</strong> no conteúdo que vocês já têm:</p>
+<h3>2. Entradas para levantamento de requisitos</h3>
+
+Evidência de revisão | Inferência de engenharia | Validação necessária
+-- | -- | --
+Captura, consulta, armazenamento e relatório são recorrentes em e-invoicing. | Considerar registro, consulta com filtros e histórico de documentos. | Definir quais tipos de documento serão apenas cadastrados, importados ou emitidos.
+Visibilidade, atualização e histórico aparecem em sistemas de estoque. | Considerar produtos, saldo e movimentações registradas. | Definir unidades, estoque mínimo, ajustes, perdas, lotes e validade conforme o negócio.
+Integração e compatibilidade são desafios recorrentes. | Separar pontos de integração de regras internas do sistema. | Definir se haverá integração real, importação manual ou apenas simulação acadêmica de NF-e.
+Segurança, integridade e rastreabilidade são temas recorrentes. | Considerar controle de acesso, registro de ações e validações de dados. | Definir perfis de acesso, retenção, backup e responsabilidades do usuário.
+Pequenos negócios enfrentam custo, falta de conhecimento e esforço de mudança. | Priorizar fluxos simples, mensagens compreensíveis e cadastro progressivo. | Validar com o dono do estabelecimento quais tarefas são mais frequentes e difíceis hoje.
+
+<!-- notionvc: 1094da24-7edc-4d57-8492-e31b97ddaf80 --><!--EndFragment-->
+
+
+<!--StartFragment--><h3>3. Hipótese de integração a validar</h3>
 <blockquote>
 <p>Esta hipótese resulta da síntese dos dois eixos; ela não é uma regra universal comprovada pela revisão.</p>
 <p>Uma operação de compra, venda ou documento fiscal pode originar um movimento de estoque.</p>
@@ -26,8 +38,8 @@ Validação necessária | Decisão que ainda depende do cliente, da disciplina o
 <p>Antes de transformar essa hipótese em requisito, o grupo precisa confirmar com o cliente: quais operações realmente alteram o estoque, quando a alteração ocorre e quem pode corrigi-la.</p>
 </blockquote>
 <p>Isso continua sendo <strong>hipótese</strong>, não requisito fechado.</p>
-<!-- notionvc: 2024c5dc-0b19-4ca2-a6e9-628023abbfb1 --><!--EndFragment-->
-<!--StartFragment--><h1>4. Decisões técnicas</h1>
+<hr>
+<h1>4. Decisões técnicas</h1>
 <p>Aqui está a principal alteração.</p>
 <h3>4.1 Stack definida</h3>
 
@@ -51,15 +63,15 @@ Dados fiscais/estruturados | XML | Condicionado à necessidade de integração f
 <p>Para persistência, foi adotado o <strong>MySQL</strong>, utilizando o <strong>Eloquent ORM</strong>, integrado ao Laravel.</p>
 <p>Tecnologias como <strong>API/REST e XML</strong> permanecem condicionadas às necessidades de integração identificadas durante o levantamento de requisitos, não sendo consideradas obrigatórias apenas por terem sido encontradas na literatura.</p>
 </blockquote>
-<hr>
-<h1>5. Por que essa stack foi escolhida?</h1>
-<p>Eu colocaria essa parte porque ela transforma a decisão em algo <strong>defensável na apresentação</strong>:</p>
-<blockquote>
-<p>A escolha da stack não foi baseada exclusivamente na frequência das tecnologias encontradas na literatura. A literatura foi utilizada como fonte de evidências e possibilidades tecnológicas, enquanto a decisão final considerou também o contexto específico do projeto.</p>
-<p>O sistema será desenvolvido para um microempreendedor, com escopo voltado à gestão de notas fiscais e estoque, quantidade limitada de usuários e prazo aproximado de dois meses. A equipe também apresenta diferentes níveis de familiaridade com as tecnologias.</p>
-<p>Dessa forma, optou-se por uma solução que permita desenvolvimento estruturado sem introduzir complexidade tecnológica desnecessária. O uso de Laravel permite centralizar a estrutura do backend e utilizar recursos integrados, como Blade e Eloquent, enquanto HTML, CSS e JavaScript permitem que a equipe desenvolva a interface sem a necessidade inicial de aprender um framework frontend adicional.</p>
-<p>A arquitetura permanece aberta à introdução de outras tecnologias caso novos requisitos demonstrem sua necessidade.</p>
-</blockquote>
-<!-- notionvc: 2852629e-d6c1-47be-9749-a55a5cd47821 --><!--EndFragment-->
-</body>
-</html>
+<!-- notionvc: 301e73c5-e62c-4128-b979-e58bc390f2ca --><!--EndFragment-->
+# 5. Por que essa stack foi escolhida?
+
+> A escolha da stack não foi baseada exclusivamente na frequência das tecnologias encontradas na literatura. A literatura foi utilizada como fonte de evidências e possibilidades tecnológicas, enquanto a decisão final considerou também o contexto específico do projeto.
+> 
+> 
+> O sistema será desenvolvido para um microempreendedor, com escopo voltado à gestão de notas fiscais e estoque, quantidade limitada de usuários e prazo aproximado de dois meses. A equipe também apresenta diferentes níveis de familiaridade com as tecnologias.
+> 
+> Dessa forma, optou-se por uma solução que permita desenvolvimento estruturado sem introduzir complexidade tecnológica desnecessária. O uso de Laravel permite centralizar a estrutura do backend e utilizar recursos integrados, como Blade e Eloquent, enquanto HTML, CSS e JavaScript permitem que a equipe desenvolva a interface sem a necessidade inicial de aprender um framework frontend adicional.
+> 
+> A arquitetura permanece aberta à introdução de outras tecnologias caso novos requisitos demonstrem sua necessidade.
+>
