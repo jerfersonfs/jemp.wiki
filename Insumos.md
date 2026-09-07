@@ -5,7 +5,7 @@
 <p><strong>Documento separado das revisões.</strong> Este material reúne inferências e decisões de engenharia derivadas dos resultados da RSL e do Snowballing. Ele não constitui evidência direta dos estudos e não deve ser utilizado como se fosse resultado de um estudo individual.</p>
 </blockquote>
 <hr>
-<h3>1. Como usar este documento</h3>
+<h2>1. Como usar este documento</h2>
 
 Marcador | Significado
 -- | --
@@ -16,7 +16,7 @@ Validação necessária | Decisão que ainda depende do cliente, da disciplina o
 
 
 <hr>
-<h1>2. Entradas para levantamento de requisitos</h1>
+<h2>2. Entradas para levantamento de requisitos</h2>
 
 Evidência de revisão | Inferência de engenharia | Validação necessária
 -- | -- | --
@@ -39,7 +39,7 @@ Pequenos negócios enfrentam custo, falta de conhecimento e esforço de mudança
 </blockquote>
 <p>Isso continua sendo <strong>hipótese</strong>, não requisito fechado.</p>
 <hr>
-<h1>4. Decisões técnicas</h1>
+<h2>4. Decisões técnicas</h2>
 <p>Aqui está a principal alteração.</p>
 <h3>4.1 Stack definida</h3>
 
