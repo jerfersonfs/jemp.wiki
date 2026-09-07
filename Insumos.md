@@ -29,7 +29,7 @@ Pequenos negócios enfrentam custo, falta de conhecimento e esforço de mudança
 <!-- notionvc: 1094da24-7edc-4d57-8492-e31b97ddaf80 --><!--EndFragment-->
 
 
-<!--StartFragment--><h3>3. Hipótese de integração a validar</h3>
+<!--StartFragment--><h2>3. Hipótese de integração a validar</h2>
 <blockquote>
 <p>Esta hipótese resulta da síntese dos dois eixos; ela não é uma regra universal comprovada pela revisão.</p>
 <p>Uma operação de compra, venda ou documento fiscal pode originar um movimento de estoque.</p>
