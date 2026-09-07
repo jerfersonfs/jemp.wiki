@@ -1,6 +1,6 @@
 <html>
 <body>
-<!--StartFragment--><h3>Insumos de Engenharia Derivados das Revisões</h3>
+<!--StartFragment--><h1>Insumos de Engenharia Derivados das Revisões</h1>
 <blockquote>
 <p><strong>Documento separado das revisões.</strong> Este material reúne inferências e decisões de engenharia derivadas dos resultados da RSL e do Snowballing. Ele não constitui evidência direta dos estudos e não deve ser utilizado como se fosse resultado de um estudo individual.</p>
 </blockquote>
@@ -16,7 +16,7 @@ Validação necessária | Decisão que ainda depende do cliente, da disciplina o
 
 
 <hr>
-<h3>2. Entradas para levantamento de requisitos</h3>
+<h1>2. Entradas para levantamento de requisitos</h1>
 
 Evidência de revisão | Inferência de engenharia | Validação necessária
 -- | -- | --
