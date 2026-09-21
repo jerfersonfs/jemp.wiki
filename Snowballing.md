@@ -2,7 +2,7 @@
 <body>
 <!--StartFragment--><h2><strong>Snowballing — Nota Fiscal Eletrônica e Gestão de Estoque</strong></h2>
 <blockquote>
-<p><strong>Documento consolidado.</strong> Une os dois registros anteriores de snowballing (NF-e e NF-e + estoque), mantendo separado o que é estudo de base da RSL e o que foi localizado por relações de citação. Não altera a RSL original nem seus números de busca.</p>
+<p><strong>Documento consolidado.</strong> Une os dois registros anteriores de snowballing (NF-e + estoque), mantendo separado o que é estudo de base da RSL e o que foi localizado por relações de citação. Não altera a RSL original nem seus números de busca.</p>
 </blockquote>
 <h3><strong>1. O que é snowballing?</strong></h3>
 <p><strong>Snowballing</strong> é uma estratégia complementar de busca bibliográfica que parte de estudos-semente relevantes:</p>
@@ -27,11 +27,50 @@ Regra de registro | Apenas relações de referência/citação publicamente veri
 <p>Ilias, A. et al. (2025). <em>Technological factors influencing e-invoice</em>. <a href="https://doi.org/10.55214/2576-8484.v9i7.9094">https://doi.org/10.55214/2576-8484.v9i7.9094</a></p>
 <p>Kasim, S.; Zubieru, S.; Antwi, S. K. (2015). <em>An Assessment of the Inventory Management Practices of Small and Medium Enterprises</em>. <a href="https://iiste.org/Journals/index.php/EJBM/article/view/23829">https://iiste.org/Journals/index.php/EJBM/article/view/23829</a></p>
 <p>As referências dos estudos mantidos da RSL.</p>
-<!-- notionvc: 8013e366-5d76-4fa5-b880-6a9df9d484f9 --><!--EndFragment-->
+<hr>
+<p>Pelo que eu entendi, o Snowballing é uma técnica que pode ser usada junto com a RSL (Revisão Sistemática da Literatura) para ajudar a encontrar mais trabalhos e pesquisas relacionados ao nosso tema.<br>
+Por isso, acho que pode ser interessante a gente pesquisar um pouco sobre o Snowballing antes de escolher a stack do projeto. Talvez, através das pesquisas e dos trabalhos que encontrarmos, apareçam algumas tecnologias ou formas de desenvolver o sistema que podem ajudar na nossa escolha.<br>
+A ideia seria mais ou menos assim:</p>
+<ol>
+<li>
+<p>Primeiro, entender melhor o problema e o que o nosso sistema precisa fazer.</p>
+</li>
+<li>
+<p>Fazer algumas pesquisas sobre o assunto.</p>
+</li>
+<li>
+<p>Usar o Snowballing para procurar outros trabalhos relacionados aos que encontramos.</p>
+</li>
+<li>
+<p>Ver quais tecnologias e formas de desenvolvimento aparecem mais nesses trabalhos.</p>
+</li>
+<li>
+<p>Comparar essas opções com o que o nosso projeto precisa.</p>
+</li>
+<li>
+<p>Depois disso, escolher a stack que fizer mais sentido para o sistema.</p>
+</li>
+</ol>
+<p>No nosso caso, acho que isso pode ser melhor do que simplesmente escolher PHP, Java ou outra tecnologia só porque já estamos aprendendo ou porque parece mais fácil. Com a pesquisa, podemos ter alguns motivos para explicar por que escolhemos determinada tecnologia.</p>
+<p>Também entendi que o Snowballing não vai necessariamente mostrar qual é a melhor stack para o nosso projeto. Ele vai mais ajudar a encontrar informações e trabalhos que podem influenciar a nossa decisão. Depois precisamos levar em conta também o que o sistema precisa, o conhecimento que a equipe já tem e a dificuldade de desenvolver e manter o projeto.</p>
+<p>Então, minha sugestão seria a gente dar uma olhada primeiro no Snowballing e depois começar a pesquisar melhor as opções de stack.</p>
+<p>Para o sistema de notas fiscais que estamos pensando para a empresa de pallets, eu pesquisei algumas opções de stack que poderiam funcionar bem. As principais que encontrei foram:<br>
+PHP + Laravel + MySQL/PostgreSQL:</p>
+<p>parece uma opção mais simples para desenvolver um sistema web e o Laravel já ajuda bastante na organização do projeto, login e criação de APIs.* <strong>Java + Spring Boot + PostgreSQL:</strong> é uma opção mais robusta e bastante usada em sistemas maiores, mas parece ser um pouco mais complicada para quem está começando.* <strong>C# + <a href="http://ASP.NET">ASP.NET</a> Core + SQL Server:</strong> também parece ser uma boa opção para sistemas empresariais e tem uma boa integração com banco de dados e APIs.* <strong>Node.js + TypeScript + PostgreSQL:</strong> pode ser interessante principalmente para trabalhar com APIs e integrações, além de ser uma opção bastante usada atualmente.<br>
+Para o nosso projeto, acho que seria interessante focar principalmente em <strong>PHP com Laravel</strong> ou <strong>C# com <a href="http://ASP.NET">ASP.NET</a> Core</strong> e pesquisar melhor sobre os dois antes de decidir.</p>
+<p>No caso do PHP, como já estamos começando a aprender a linguagem, talvez o Laravel seja uma opção interessante para a gente. A ideia poderia ficar mais ou menos assim:<br>
+<strong>Frontend:</strong> HTML + CSS + JavaScript<br>
+<strong>Backend:</strong> PHP + Laravel<br>
+<strong>Banco de dados:</strong> MySQL ou PostgreSQL<br>
+<strong>Armazenamento:</strong> XML das notas fiscais e, se for necessário, os arquivos PDF/DANFE.<br>
+<strong>Integração:</strong> serviços ou APIs relacionados às notas fiscais.<br>
+<strong>Login:</strong> usuários com diferentes permissões, dependendo do que cada funcionário pode acessar.<br>
+Mas acho que não seria bom escolher a stack só porque já conhecemos PHP. Podemos pesquisar essas opções primeiro e ver qual delas faz mais sentido para o que o nosso sistema realmente precisa.</p>
+<!-- notionvc: 8272ad67-b9f6-40a5-b9ce-ed6e42c29dff --><!--EndFragment-->
 </body>
 </html>## **Snowballing — Nota Fiscal Eletrônica e Gestão de Estoque**
 
-> **Documento consolidado.** Une os dois registros anteriores de snowballing (NF-e e NF-e + estoque), mantendo separado o que é estudo de base da RSL e o que foi localizado por relações de citação. Não altera a RSL original nem seus números de busca.
+> **Documento consolidado.** Une os dois registros anteriores de snowballing (NF-e + estoque), mantendo separado o que é estudo de base da RSL e o que foi localizado por relações de citação. Não altera a RSL original nem seus números de busca.
 > 
 
 ### **1. O que é snowballing?**
@@ -173,3 +212,42 @@ Ilias, A. et al. (2025). *Technological factors influencing e-invoice*. https://
 Kasim, S.; Zubieru, S.; Antwi, S. K. (2015). *An Assessment of the Inventory Management Practices of Small and Medium Enterprises*. https://iiste.org/Journals/index.php/EJBM/article/view/23829
 
 As referências dos estudos mantidos da RSL.
+
+---
+
+Pelo que eu entendi, o Snowballing é uma técnica que pode ser usada junto com a RSL (Revisão Sistemática da Literatura) para ajudar a encontrar mais trabalhos e pesquisas relacionados ao nosso tema.
+Por isso, acho que pode ser interessante a gente pesquisar um pouco sobre o Snowballing antes de escolher a stack do projeto. Talvez, através das pesquisas e dos trabalhos que encontrarmos, apareçam algumas tecnologias ou formas de desenvolver o sistema que podem ajudar na nossa escolha.
+A ideia seria mais ou menos assim:
+
+1. Primeiro, entender melhor o problema e o que o nosso sistema precisa fazer.
+
+2. Fazer algumas pesquisas sobre o assunto.
+
+3. Usar o Snowballing para procurar outros trabalhos relacionados aos que encontramos.
+
+4. Ver quais tecnologias e formas de desenvolvimento aparecem mais nesses trabalhos.
+
+5. Comparar essas opções com o que o nosso projeto precisa.
+
+6. Depois disso, escolher a stack que fizer mais sentido para o sistema.
+
+No nosso caso, acho que isso pode ser melhor do que simplesmente escolher PHP, Java ou outra tecnologia só porque já estamos aprendendo ou porque parece mais fácil. Com a pesquisa, podemos ter alguns motivos para explicar por que escolhemos determinada tecnologia.
+
+Também entendi que o Snowballing não vai necessariamente mostrar qual é a melhor stack para o nosso projeto. Ele vai mais ajudar a encontrar informações e trabalhos que podem influenciar a nossa decisão. Depois precisamos levar em conta também o que o sistema precisa, o conhecimento que a equipe já tem e a dificuldade de desenvolver e manter o projeto.
+
+Então, minha sugestão seria a gente dar uma olhada primeiro no Snowballing e depois começar a pesquisar melhor as opções de stack.
+
+Para o sistema de notas fiscais que estamos pensando para a empresa de pallets, eu pesquisei algumas opções de stack que poderiam funcionar bem. As principais que encontrei foram:
+PHP + Laravel + MySQL/PostgreSQL:
+
+parece uma opção mais simples para desenvolver um sistema web e o Laravel já ajuda bastante na organização do projeto, login e criação de APIs.* **Java + Spring Boot + PostgreSQL:** é uma opção mais robusta e bastante usada em sistemas maiores, mas parece ser um pouco mais complicada para quem está começando.* **C# + [ASP.NET](http://asp.net/) Core + SQL Server:** também parece ser uma boa opção para sistemas empresariais e tem uma boa integração com banco de dados e APIs.* **Node.js + TypeScript + PostgreSQL:** pode ser interessante principalmente para trabalhar com APIs e integrações, além de ser uma opção bastante usada atualmente.
+Para o nosso projeto, acho que seria interessante focar principalmente em **PHP com Laravel** ou **C# com [ASP.NET](http://asp.net/) Core** e pesquisar melhor sobre os dois antes de decidir.
+
+No caso do PHP, como já estamos começando a aprender a linguagem, talvez o Laravel seja uma opção interessante para a gente. A ideia poderia ficar mais ou menos assim:
+**Frontend:** HTML + CSS + JavaScript
+**Backend:** PHP + Laravel
+**Banco de dados:** MySQL ou PostgreSQL
+**Armazenamento:** XML das notas fiscais e, se for necessário, os arquivos PDF/DANFE.
+**Integração:** serviços ou APIs relacionados às notas fiscais.
+**Login:** usuários com diferentes permissões, dependendo do que cada funcionário pode acessar.
+Mas acho que não seria bom escolher a stack só porque já conhecemos PHP. Podemos pesquisar essas opções primeiro e ver qual delas faz mais sentido para o que o nosso sistema realmente precisa.
