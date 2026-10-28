@@ -1,5 +1,5 @@
-**## JEMP — Perfil dos Clientes, Viabilidade Financeira e Expansão de Mercado**
-**## Apresentação do JEMP**
+# **## JEMP — Perfil dos Clientes, Viabilidade Financeira e Expansão de Mercado**
+# **## Apresentação do JEMP**
 O JEMP é um software desenvolvido para transformar a desorganização operacional de pequenos negócios em informações estruturadas e confiáveis. O projeto está ancorado nas necessidades reais identificadas na Comércio e Reforma de Paletes NS, utilizada como ambiente inicial para validar a solução.
 
 O sistema tem como pilares o controle centralizado de estoque, o registro preciso das movimentações de mercadorias e a associação das notas fiscais aos processos de faturamento e contas a receber.
