@@ -6,7 +6,7 @@ O sistema tem como pilares o controle centralizado de estoque, o registro precis
 
 A proposta de valor consiste em centralizar os dados da operação, reduzindo a dependência de controles manuais, anotações em papel e verificações estritamente visuais.
 
-**## Perfil do cliente interno**
+# ## **## Perfil do cliente interno**
 
 O cliente interno é a própria equipe da JEMP, responsável pelo desenvolvimento, pela manutenção, pela gestão e pela evolução contínua do sistema. Essa equipe precisa de ferramentas de desenvolvimento eficientes, documentação clara, ambientes de teste robustos e processos de trabalho organizados.
 
