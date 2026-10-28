@@ -12,7 +12,7 @@ O cliente interno é a própria equipe da JEMP, responsável pelo desenvolviment
 
 A comunicação interna transparente, o uso de metodologias ágeis e o versionamento do código contribuem para a qualidade do desenvolvimento. A satisfação da equipe pode ser acompanhada por meio de pesquisas sobre o clima organizacional, avaliações do desenvolvimento profissional e indicadores de produtividade, qualidade do código e tempo de resolução de problemas.
 
-## ** Perfil do cliente externo e recursos tecnológicos**
+## **Perfil do cliente externo e recursos tecnológicos**
 
 A operação do JEMP depende de recursos tecnológicos que garantam disponibilidade, segurança, integridade dos dados e capacidade de expansão. Entre eles estão a hospedagem em nuvem, os servidores, o banco de dados, os backups, as ferramentas de desenvolvimento e os serviços de segurança.
 
@@ -30,7 +30,7 @@ Quando o cliente está satisfeito, a experiência fluida, a confiança nos dados
 
 O ciclo de relacionamento do JEMP compreende três fases: conquista, fidelização e recuperação. A conquista pode ocorrer por meio de demonstrações práticas e condições de teste; a fidelização depende de treinamento, suporte e melhorias priorizadas; e a recuperação exige reengajamento e acompanhamento técnico. Os resultados dessas estratégias deverão ser validados por métricas reais durante a implantação.
 
-## ** Viabilidade financeira: investimento e desenvolviment**
+## **Viabilidade financeira: investimento e desenvolvimento**
 
 O desenvolvimento do JEMP exige planejamento financeiro que contemple equipe, infraestrutura, testes, segurança, implantação, treinamento e reserva para imprevistos. O estudo de viabilidade apresenta três cenários de investimento para um período de planejamento de 12 meses.
 
@@ -42,7 +42,7 @@ Os valores são estimativas acadêmicas de planejamento e não representam cota�
 
 A composição da equipe deve considerar as funções de gerenciamento de projetos e requisitos, desenvolvimento full stack, design UX/UI, qualidade e testes, infraestrutura e segurança, suporte e implantação. O custo de cada profissional depende da remuneração, do regime de contratação, dos encargos e dos benefícios aplicáveis.
 
-## ** Curva de aprendizagem e produtividade**
+## **Curva de aprendizagem e produtividade**
 
 A curva de aprendizagem influencia o cronograma, a produtividade e o custo do desenvolvimento. Nos primeiros meses, a equipe precisa compreender os processos da empresa, as regras de negócio e a arquitetura do sistema. Essa etapa pode exigir capacitação e gerar menor produtividade inicial.
 
@@ -50,7 +50,7 @@ Entre os meses 3 e 4, o foco está na definição dos padrões de desenvolviment
 
 A curva de produtividade apresentada no estudo é uma hipótese de planejamento, não um resultado medido. A documentação rigorosa, a padronização dos processos e a validação contínua junto à Comércio e Reforma de Paletes NS são medidas importantes para reduzir retrabalho e riscos.
 
-## ** Viabilidade financeira: operação e sustentabilidade**
+## **Viabilidade financeira: operação e sustentabilidade**
 
 Depois do desenvolvimento, o JEMP continuará exigindo recursos para hospedagem, processamento, banco de dados, backups, segurança, manutenção corretiva e evolutiva, suporte técnico e atualizações.
 
@@ -58,7 +58,7 @@ A infraestrutura deve permitir o dimensionamento dos recursos conforme a demanda
 
 O estudo estima que a manutenção contínua da operação básica, após o mês 12, custe entre R$ 3.000 e R$ 5.500 por mês, incluindo servidores em nuvem, suporte de nível 1 e correções preventivas de rotina. Essa estimativa deve ser diferenciada dos custos com equipe de desenvolvimento, marketing e outras despesas que possam continuar existindo.
 
-## ** Sustentabilidade econômica e retorno sobre o investimento**
+## **Sustentabilidade econômica e retorno sobre o investimento**
 
 A sustentabilidade financeira do JEMP está relacionada à capacidade de reduzir perdas operacionais e melhorar os processos da empresa.
 
@@ -70,7 +70,7 @@ Na conformidade fiscal, a organização dos registros de entrada, saída e fatur
 
 Esses benefícios representam objetivos esperados do projeto. O retorno sobre o investimento deverá ser comprovado por indicadores como redução de perdas, diminuição do tempo gasto em controles manuais, melhoria na cobrança e redução de divergências de estoque. Sem dados medidos, não é possível afirmar um valor exato de retorno financeiro.
 
-## ** Mercado inicial de atuação: Itapira-SP e microrregião**
+## **Mercado inicial de atuação: Itapira-SP e microrregião**
 
 Itapira-SP é o ponto inicial proposto para a implantação e validação do JEMP. A proximidade geográfica facilita demonstrações presenciais, atendimento, suporte e coleta de feedback, criando condições para testar a solução antes de ampliar os investimentos.
 
@@ -80,7 +80,7 @@ A Comércio e Reforma de Paletes NS funciona como ambiente prático de validaç�
 
 A viabilidade econômica e operacional depende da confirmação da demanda, da adequação do preço, da capacidade de suporte e dos resultados observados durante a implantação inicial.
 
-## ** Macrorregião: escalabilidade e visão de futuro**
+## **Macrorregião: escalabilidade e visão de futuro**
 
 A expansão do JEMP deve ocorrer gradualmente, condicionada aos resultados de cada etapa.
 
