@@ -65,12 +65,3 @@ Para cada protótipo, recomenda-se registrar:
 
 As referências visuais devem ser utilizadas para orientar a organização, a clareza e a consistência da interface, sem substituir os requisitos específicos da JEMP.
 
-## **7. Pendências**
-
-- [ ] Inserir o link do arquivo de design ou protótipo.
-- [ ] Registrar a identidade visual definitiva.
-- [ ] Documentar os componentes reutilizáveis.
-- [ ] Vincular cada tela aos respectivos requisitos.
-- [ ] Registrar avaliações e alterações realizadas.
-
-**Observação:** as diretrizes desta página descrevem os objetivos de design. As telas, ferramentas e decisões finais devem ser registradas a partir dos materiais realmente produzidos pela equipe.
