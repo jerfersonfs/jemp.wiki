@@ -55,7 +55,7 @@ Implementação de autenticação, controle de sessão, validação das operaç�
 
 As versões das tecnologias devem seguir as configurações efetivamente definidas no repositório do projeto.
 
-Integrações por API/REST e processamento de XML deverão ser implementados conforme as necessidades identificadas e validadas.
+A versão em `develop` integra a importação de XML de saída ao estoque e ao registro financeiro. As rotas e os recursos do MySQL estão mapeados na página [Banco de Dados](Banco-de-Dados).
 
 ## **5. Fundamentação Acadêmica**
 
@@ -96,6 +96,7 @@ Os resultados dessas pesquisas servem como base para orientar as decisões técn
 
 - **Repositório GitHub:** https://github.com/jerfersonfs/jemp
 - **Wiki do projeto:** https://github.com/jerfersonfs/jemp/wiki
+- **Documentação técnica do banco:** [Banco de Dados](Banco-de-Dados) — modelo, views, procedures, função, gatilhos e interfaces conectadas.
 - **Requisitos:** https://github.com/jerfersonfs/jemp/wiki/Requisitos
 - **Insumos de Engenharia:** https://github.com/jerfersonfs/jemp/wiki/Insumos
 - **Revisão Sistemática de Literatura (RSL):** https://github.com/jerfersonfs/jemp/wiki/RSL

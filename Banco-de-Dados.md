@@ -1,244 +1,105 @@
-# Banco de Dados
+# Banco de Dados do JEMP
 
-## 1. Visão geral
+Esta página descreve a implementação da branch [develop, revisão dea6ca9](https://github.com/jerfersonfs/jemp/tree/dea6ca994ce1263b495b70fc2f45bccc18d7a99e), conferida em 03/12/2026. A exportação do MySQL do Railway de 26/11/2026 contém **10 views, 2 procedures, 1 function e 2 triggers**. A presença de um objeto no backup e o uso dele por uma tela são verificações distintas.
 
-O banco de dados do **Palleteiros** utiliza MySQL para armazenar e organizar as informações relacionadas ao controle de estoque, produtos, barracões, movimentações, usuários, clientes e notas fiscais.
+## Modelo de dados
 
-A estrutura foi pensada para centralizar as informações do negócio, permitindo acompanhar entradas, saídas, transferências de produtos e o controle financeiro das notas fiscais.
+O Laravel consulta o MySQL por Eloquent e Query Builder. As páginas Blade recebem dados dos controladores. As views SQL concentram consultas de leitura, e as operações de cadastro e movimentação gravam nas tabelas.
 
-Além das tabelas responsáveis pelo armazenamento dos dados, o projeto utiliza consultas SQL e Views para facilitar a recuperação e apresentação das informações.
+| Tabela | Papel e relacionamentos |
+| --- | --- |
+| `users` | Autenticação e identificação do usuário responsável por uma movimentação ou solicitação de armazém. |
+| `products` | Catálogo. `product_id` é a chave interna e `sku` é o código comercial único, informado no cadastro como texto para preservar zeros iniciais. |
+| `warehouses` | Armazéns, situação, autor da solicitação e justificativas. Os armazéns ativos estão disponíveis nas operações de estoque. |
+| `inventory` | Saldo teórico por **produto, armazém e condição**. A combinação é a chave primária. |
+| `stock_movements` | Histórico identificado por `sm_id`. Vincula produto, condição, autor, origem/destino e, quando fiscal, a nota. |
+| `customers` | Cadastro vinculado às notas pelo identificador interno. O documento também identifica o destinatário do XML. |
+| `invoices` e `invoice_items` | Cabeçalho fiscal, valor da venda e itens vinculados a produtos. A importação usa chave de acesso única e identidade por emitente, número e série. |
+| `payments` | Registro financeiro vinculado à nota. Guarda prazo, vencimento, número de parcelas, forma e data de recebimento. A situação decorre do vencimento, do recebimento e do cancelamento da nota. |
+| `company_settings` e `stock_condition_settings` | Limite de estoque baixo e condições de produto habilitadas para venda. |
+| `product_xml_mappings` | Vínculo persistido entre documento do emitente, código externo e produto. A correspondência exigida pelo importador atual é `cProd` do XML igual ao SKU do catálogo. |
 
-## 2. Estrutura das tabelas
+O parcelamento exibe a divisão do valor total. O registro de recebimento é feito para a venda como um todo, com um registro em `payments` por nota.
 
-As principais tabelas consideradas na estrutura do banco são:
+## Views e consumo na aplicação
 
-| Tabela | Responsabilidade |
-|---|---|
-| `users` | Armazenar os usuários responsáveis pelas operações. |
-| `warehouses` | Cadastrar e identificar os barracões. |
-| `products` | Armazenar os produtos comercializados. |
-| `inventory` | Registrar os saldos dos produtos em cada barracão. |
-| `stock_movements` | Registrar entradas, saídas e transferências. |
-| `customers` | Armazenar os dados dos clientes. |
-| `invoices` | Registrar notas fiscais e informações de pagamento. |
-| `invoice_items` | Relacionar os produtos e quantidades pertencentes às notas fiscais. |
+| View | O que entrega | Uso em `develop` |
+| --- | --- | --- |
+| `vw_estoque` | Produto, armazém, condição e saldo em cada posição. | Base de `vw_estoque_atual`. |
+| `vw_estoque_atual` | Estoque com unidade e classificação `Normal`, `Estoque baixo`, `Zerado` ou `Fora de venda`. | Detalhes de **Produtos** e abas **Visão Geral** e **Estoque** em **Relatórios**. |
+| `vw_estoque_baixo` | Posições zeradas ou abaixo/iguais ao limite configurável, entre condições de venda. | **Home**, filtro de estoque baixo em **Produtos** e contagem da `vw_visao_geral`. |
+| `vw_visao_geral` | Contagens de produtos, estoque e notas, além do total de movimentações no mês. | Indicadores de **Relatórios → Visão Geral**. |
+| `vw_historico_movimentacoes` | Histórico com tipo, data, produto, condição, origem, destino, usuário e justificativa. | **Relatórios → Movimentações**. |
+| `vw_movimentacoes` | Movimentações enriquecidas com o documento associado no formato número/série. | Complementa o histórico em **Relatórios → Movimentações** pelo `sm_id`. |
+| `vw_auditoria` | Histórico de ações de estoque com responsável e descrição da operação. | **Relatórios → Auditoria**. |
+| `vw_notas_fiscais` | Notas, clientes e pagamentos com situação calculada. | Consulta SQL disponível no banco e base de `vw_notas_vencidas`. A tela **Consulta NF-e** e a aba financeira de **Relatórios** consultam os modelos Eloquent. |
+| `vw_notas_vencidas` | Subconjunto de notas com situação vencida. | Consulta SQL disponível no banco. O filtro de vencidas das telas usa a situação calculada pelos modelos. |
+| `vw_vendas_por_produto_90_dias` | Quantidade vendida, receita bruta, saldo consolidado e data da última venda por produto. | Seção de vendas por produto em **Relatórios**. |
 
-As tabelas representam os dados persistentes do sistema. As Views são utilizadas para organizar consultas sobre essas informações, sem substituir as tabelas originais.
+A **view complexa** `vw_vendas_por_produto_90_dias` agrega vendas por produto numa janela de 90 dias e soma o saldo atual em outra subconsulta. Com `LEFT JOIN` e `COALESCE`, preserva produtos sem vendas no período. Uma subconsulta calcula a última venda mesmo quando ela é anterior à janela. A receita é a soma de quantidade × preço unitário dos itens na janela.
 
-## 3. Consultas SQL
+Código: [Views de relatórios](https://github.com/jerfersonfs/jemp/blob/dea6ca9/database/migrations/2026_11_07_000000_create_reporting_views.php), [view de vendas em 90 dias](https://github.com/jerfersonfs/jemp/blob/dea6ca9/database/migrations/2026_10_25_194600_create_vw_vendas_por_produto_90_dias.php), [limite de estoque](https://github.com/jerfersonfs/jemp/blob/dea6ca9/database/migrations/2026_11_21_185034_use_company_settings_in_stock_reporting_views.php) e [condições de venda](https://github.com/jerfersonfs/jemp/blob/dea6ca9/database/alterations/2026_11_22_164231_apply_saleable_conditions_to_stock_view.php).
 
-As consultas SQL são utilizadas principalmente para recuperar informações que envolvem mais de uma tabela.
+## Procedures e função armazenada
 
-No sistema, existem situações em que é necessário relacionar produtos, estoques e barracões, ou notas fiscais e clientes.
+| Objeto | Parâmetros e comportamento | Onde é usado |
+| --- | --- | --- |
+| `sp_registrar_pagamento_nota` | Recebe ID da nota, prazo em dias, número de parcelas, meio e data do recebimento. Valida a nota, o prazo e o parcelamento, calcula emissão + prazo e insere em `payments`. | `SalePayment::record()` ao cadastrar uma nota manual ou confirmar um XML em **Consulta NF-e**. Registrar recebimento depois é outra operação, tratada por `SalePayment::receive()`. |
+| `sp_relatorio_vendas_periodo` | Recebe data inicial e final, valida o intervalo e agrega por produto a quantidade de notas, unidades, receita bruta e estoque atual. | Disponível via `CALL` no banco e chamada por `SaleController::index()`. Esse método está associado à tela antiga de **Vendas**, hoje sem rota ativa. A tela atual de **Relatórios** usa a view de 90 dias. |
+| `fn_total_item_nota` | Função determinística. Recebe quantidade e preço unitário, retorna o produto em decimal. | `InvoiceItem::totalExpression()` usa a função no MySQL/MariaDB quando soma os itens pelo banco. O recálculo grava o valor em `invoices.amount`. Home e consultas financeiras exibem o valor gravado. Na importação, o valor vem do XML e sua consistência é conferida pela soma dos itens. |
 
-Para isso, são utilizados comandos como:
+Código: [pagamentos e procedure de registro](https://github.com/jerfersonfs/jemp/blob/dea6ca9/database/alterations/2026_11_22_224703_separate_invoice_payments.php), [procedure por período](https://github.com/jerfersonfs/jemp/blob/dea6ca9/database/migrations/2026_10_25_194700_create_sp_relatorio_vendas_periodo.php), [função de total](https://github.com/jerfersonfs/jemp/blob/dea6ca9/database/migrations/2026_11_21_182519_create_invoice_item_total_function.php) e [serviço de pagamento](https://github.com/jerfersonfs/jemp/blob/dea6ca9/app/SalePayment.php).
 
-- `SELECT`: consultar informações.
-- `WHERE`: filtrar registros.
-- `INNER JOIN`: relacionar registros que possuem correspondência nas tabelas.
-- `LEFT JOIN`: manter os registros da tabela principal mesmo quando não existe correspondência na tabela relacionada.
-- `ORDER BY`: organizar os resultados.
-- `GROUP BY`: agrupar informações.
-- Funções de agregação: realizar cálculos e consolidações.
+## Triggers de movimentação
 
-## 4. Views no MySQL
+Os dois gatilhos atuam na inserção de uma linha em `stock_movements`.
 
-Uma View é uma tabela virtual criada a partir de uma consulta SQL. Ela armazena a definição de um `SELECT`, e não uma cópia independente dos dados das tabelas originais.
+1. **`trg_prepara_estoque_antes_movimento` (`BEFORE INSERT`)** confere quantidade, tipo, origem e destino. Bloqueia baixas sem saldo e cria, se necessário, a posição de inventário de destino com saldo inicial zero para satisfazer a chave estrangeira.
+2. **`trg_atualiza_estoque_apos_movimento` (`AFTER INSERT`)** soma a quantidade no destino de uma entrada, subtrai da origem numa saída e faz as duas atualizações na transferência. Valida o limite do saldo de destino.
 
-No Palleteiros, as Views podem ser utilizadas para simplificar consultas recorrentes, principalmente aquelas que possuem vários relacionamentos entre tabelas.
+No MySQL, a aplicação centraliza o registro em `StockLedger::record()` e os gatilhos fazem a atualização do saldo. No SQLite dos testes, o serviço calcula o saldo em PHP. Ao confirmar XML, a nota, os itens, o pagamento e as saídas ficam na mesma transação. Se uma baixa falhar, o conjunto é revertido.
 
-O projeto adota o prefixo `vw_` para identificar as Views.
+Exemplo: uma transferência de 4 unidades com saldo 10 na origem e 0 no destino termina com 6 e 4. O histórico registra uma transferência de 4 unidades para aquela condição.
 
-### 4.1. View de estoque completo
+Código: [migration dos gatilhos](https://github.com/jerfersonfs/jemp/blob/dea6ca9/database/alterations/2026_11_21_182508_create_stock_movement_inventory_triggers.php) e [serviço de movimentação](https://github.com/jerfersonfs/jemp/blob/dea6ca9/app/StockLedger.php).
 
-**Nome:** `vw_estoque`
+## Interfaces conectadas
 
-Responsável por reunir informações dos produtos, seus respectivos barracões, condições e saldos disponíveis.
+| Interface | Fluxo no banco |
+| --- | --- |
+| **Login** (`/login`) | Autenticação de usuários e sessão Laravel. As páginas operacionais usam o middleware de autenticação. |
+| **Home** (`/`) | Indicadores de recebido, a receber e vencido a partir de `payments` e `invoices`, além de até cinco contas a receber e cinco posições críticas de estoque. |
+| **Produtos** (`/produtos`) | Catálogo, código manual, consulta de saldo por armazém e condição e filtro de estoque baixo. |
+| **Clientes** (`/clientes`) | Cadastro, edição e consulta. A exclusão é bloqueada quando há nota vinculada. |
+| **Armazéns** (`/armazens`) | Consulta e solicitação de armazém com justificativa e usuário solicitante. O JEMP disponibiliza apenas armazéns ativos nas operações de estoque. |
+| **Parametrização** (`/parametrizacao`) | Ajuste do limite de estoque baixo e das condições liberadas para venda. |
+| **Entradas** (`/entradas`) e **Internas** (`/internas`) | Consulta de saldo e registro de entrada ou transferência. Os gatilhos atualizam as posições do inventário. |
+| **Consulta NF-e** (`/consulta-nfe`) | Consulta de notas, itens e pagamento, cadastro manual, prévia/confirmação do XML e registro de recebimento. A confirmação do XML cria a saída fiscal. A antiga rota `/saidas` redireciona para esta tela. |
+| **Relatórios** (`/relatorios`) | Destino das views operacionais. Exibe visão geral, notas fiscais, vendas por produto, estoque, movimentações e auditoria. |
+
+Na importação, o CPF/CNPJ do destinatário deve bater com um cliente, o `cProd` com o SKU e a origem deve ter saldo na condição vendável selecionada. Código ausente bloqueia a confirmação. Descrição diferente gera aviso quando o código coincide. O sistema lê o XML de saída e registra a venda e a baixa de estoque. A importação local não emite NF-e nem consulta a SEFAZ.
+
+Código: [rotas web](https://github.com/jerfersonfs/jemp/blob/dea6ca9/routes/web.php), [importador XML](https://github.com/jerfersonfs/jemp/blob/dea6ca9/app/InvoiceXmlImporter.php) e [controlador de Relatórios](https://github.com/jerfersonfs/jemp/blob/dea6ca9/app/Http/Controllers/ReportController.php).
+
+## Demonstração para a entrega
+
+1. Em **Parametrização**, confira o limite e as condições vendáveis. Veja a classificação em **Produtos** e os alertas na **Home**.
+2. Em **Entradas** e **Internas**, use dados de teste para comparar o saldo de origem e destino antes e após uma transferência. Confira o responsável e a operação em **Relatórios → Auditoria**.
+3. Em **Consulta NF-e**, abra a prévia de um XML de teste e confira o vínculo com cliente e produto. Após confirmar em uma base de teste, verifique a saída no relatório e a conta a receber na Home. Registre o recebimento e confira a mudança de situação.
+4. Rode as consultas de leitura abaixo em uma base de teste para mostrar os objetos instalados e seus resultados.
 
 ```sql
-CREATE VIEW vw_estoque AS
-SELECT
-    w.warehouse_id,
-    w.warehouse_name AS barracao,
-    p.product_id,
-    p.product_name AS produto,
-    p.category AS categoria,
-    p.material,
-    i.product_condition AS condicao,
-    i.theoretical_balance AS saldo
-FROM inventory i
-INNER JOIN warehouses w
-    ON w.warehouse_id = i.warehouse_id
-INNER JOIN products p
-    ON p.product_id = i.product_id;
+SHOW FULL TABLES WHERE Table_type = 'VIEW';
+SHOW PROCEDURE STATUS WHERE Db = DATABASE();
+SHOW FUNCTION STATUS WHERE Db = DATABASE();
+SHOW TRIGGERS WHERE `Table` = 'stock_movements';
 
-4.2. View de estoque baixo
-Nome: vw_estoque_baixo
+SELECT product_id, sku, warehouse_id, product_condition, theoretical_balance
+FROM vw_estoque_baixo;
+SELECT fn_total_item_nota(15, 180.00) AS total_item;
+CALL sp_relatorio_vendas_periodo('2026-11-01', '2026-11-30');
+```
 
-Permite identificar produtos que possuem saldo menor ou igual a 20 unidades.
+A função retorna `2700.00` no exemplo. Os resultados das views e da procedure dependem dos dados da base consultada. As migrations do projeto ficam em [database/migrations](https://github.com/jerfersonfs/jemp/tree/dea6ca9/database/migrations) e [database/alterations](https://github.com/jerfersonfs/jemp/tree/dea6ca9/database/alterations). O Laravel carrega as duas pastas. Para conferência em um ambiente configurado, use `php artisan migrate:status`.
 
-CREATE VIEW vw_estoque_baixo AS
-SELECT
-    w.warehouse_name AS barracao,
-    p.product_name AS produto,
-    i.product_condition AS condicao,
-    i.theoretical_balance AS saldo
-FROM inventory i
-INNER JOIN warehouses w
-    ON w.warehouse_id = i.warehouse_id
-INNER JOIN products p
-    ON p.product_id = i.product_id
-WHERE i.theoretical_balance <= 20;
-
-Aplicação no sistema:
-- Identificar produtos com estoque crítico.
-- Destacar produtos com saldo reduzido.
-- Auxiliar no acompanhamento do estoque.
-O limite de 20 unidades é um exemplo de critério e pode ser ajustado conforme a necessidade do negócio.
-4.3. View de histórico de movimentações
-Nome: vw_historico_movimentacoes
-
-Reúne informações das movimentações, produtos, usuários e barracões de origem e destino.
-
-CREATE VIEW vw_historico_movimentacoes AS
-SELECT
-    sm.sm_id AS movimentacao,
-    sm.movement_date AS data,
-    sm.movement_type AS tipo,
-    p.product_name AS produto,
-    sm.product_condition AS condicao,
-    sm.quantity AS quantidade,
-    wo.warehouse_name AS origem,
-    wd.warehouse_name AS destino,
-    u.username AS usuario,
-    sm.is_fiscal AS fiscal,
-    sm.movement_justification AS justificativa
-FROM stock_movements sm
-INNER JOIN products p
-    ON p.product_id = sm.product_id
-INNER JOIN users u
-    ON u.user_id = sm.user_id
-LEFT JOIN warehouses wo
-    ON wo.warehouse_id = sm.origin_warehouse_id
-LEFT JOIN warehouses wd
-    ON wd.warehouse_id = sm.dest_warehouse_id;
-
-Aplicação no sistema:
-- Consultar entradas e saídas.
-- Acompanhar transferências entre barracões.
-- Identificar o usuário responsável por cada movimentação.
-- Consultar justificativas de alterações.
-4.4. View de notas fiscais
-Nome: vw_notas_fiscais
-
-Relaciona as notas fiscais aos respectivos clientes, reunindo informações importantes para consulta e acompanhamento financeiro.
-
-CREATE VIEW vw_notas_fiscais AS
-SELECT
-    i.invoice_id,
-    i.invoice_number AS numero_nota,
-    i.invoice_serie AS serie,
-    c.customer_name AS cliente,
-    c.customer_document AS documento,
-    i.issue_date AS emissao,
-    i.due_date AS vencimento,
-    i.payment_method AS forma_pagamento,
-    i.payment_status AS status,
-    i.payment_date AS pagamento
-FROM invoices i
-INNER JOIN customers c
-    ON c.customer_id = i.customer_id;
-
-Aplicação no sistema:
-- Identificar pagamentos em atraso.
-- Acompanhar contas vencidas.
-- Auxiliar no controle financeiro.
-4.6. View de saídas fiscais
-Nome: vw_saidas_fiscais
-
-É uma View mais complexa, pois reúne informações de movimentações, produtos, notas fiscais, clientes e usuários.
-
-CREATE VIEW vw_saidas_fiscais AS
-SELECT
-    sm.sm_id AS movimentacao,
-    p.product_name AS produto,
-    sm.quantity AS quantidade,
-    i.invoice_number AS nota,
-    i.invoice_serie AS serie,
-    c.customer_name AS cliente,
-    sm.movement_date AS data_saida,
-    u.username AS usuario
-FROM stock_movements sm
-INNER JOIN products p
-    ON p.product_id = sm.product_id
-INNER JOIN invoices i
-    ON i.invoice_id = sm.invoice_id
-INNER JOIN customers c
-    ON c.customer_id = i.customer_id
-INNER JOIN users u
-    ON u.user_id = sm.user_id
-WHERE sm.movement_type = 'Saída'
-    AND sm.is_fiscal = TRUE;
-
-Aplicação no sistema:
-- Consultar saídas vinculadas às notas fiscais.
-- Identificar os produtos comercializados.
-- Verificar as quantidades movimentadas.
-- Consultar o cliente e o responsável pela operação.
-Essa View demonstra como consultas com múltiplos JOINs podem ser centralizadas no banco de dados, evitando a repetição de consultas extensas em diferentes partes da aplicação.
-5. Views complexas
-As Views complexas são utilizadas quando uma consulta precisa relacionar diversas tabelas, aplicar filtros, realizar agrupamentos ou utilizar subconsultas.
-
-No Palleteiros, esse recurso é especialmente importante nas consultas de estoque, movimentações e notas fiscais.
-
-Um exemplo é a vw_saidas_fiscais, que relaciona cinco tabelas para apresentar informações completas de uma saída fiscal.
-
-A utilização dessas Views proporciona:
-- Reutilização de consultas SQL.
-- Redução da repetição de código.
-- Organização das consultas do sistema.
-- Facilidade de manutenção.
-- Padronização das informações apresentadas nas telas.
-As Views são priorizadas nas operações de leitura, consulta e apresentação de informações. Os cadastros e as alterações continuam sendo realizados nas tabelas originais, por meio das operações da aplicação.
-6. Utilização das Views no Laravel
-O Laravel é responsável pela comunicação entre o sistema e o banco de dados.
-
-As Views criadas no MySQL podem ser consultadas diretamente pela aplicação utilizando o Query Builder.
-
-Exemplo:
-
-$estoque = DB::table('vw_estoque')->get();
-
-return view('estoque', compact('estoque'));
-
-Nesse modelo, o MySQL executa a consulta definida na View e o Laravel recebe os resultados para encaminhá-los à interface Blade.
-
-A divisão de responsabilidades fica organizada da seguinte maneira:
-
-MYSQL
-│
-├── TABELAS
-│   ├── products
-│   ├── inventory
-│   ├── warehouses
-│   ├── stock_movements
-│   ├── customers
-│   └── invoices
-│
-└── VIEWS
-    ├── vw_estoque
-    ├── vw_estoque_baixo
-    ├── vw_historico_movimentacoes
-    ├── vw_notas_fiscais
-    ├── vw_notas_vencidas
-    └── vw_saidas_fiscais
-          │
-          ▼
-       LARAVEL
-          │
-          ▼
-         BLADE
-          │
-          ▼
-     INTERFACE DO SISTEMA
-
+Referência conceitual: [Recursos Avançados de Banco de Dados — Notion](https://app.notion.com/p/41ad3046d9aa80e0a2bad154ec5428ee). O inventário desta wiki usa o código publicado e o backup de 26/11 como evidência. O ambiente Railway em execução não foi consultado nesta revisão.
